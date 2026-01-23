@@ -24,10 +24,22 @@ htmlcov/
 .nox/
 .pytest_cache/
 
+# Property-based testing (Hypothesis)
+.hypothesis/
+
 # IDE / editor
 .vscode/
 .idea/
 *.swp
+
+# Kiro AI assistant configuration and specs
+.kiro/
+
+# Documentation (personal notes, books, etc.)
+docs/
+
+# Blob storage (temporary files)
+__blobstorage__/
 
 # Logs / temp
 *.log

@@ -1,8 +1,11 @@
 # Python version requirement
 python>=3.10,<3.12
 
-# Optional libraries for testing and visualization
+# Testing frameworks
 pytest
+hypothesis
+
+# Optional libraries for testing and visualization
 numpy
 networkx
 matplotlib
