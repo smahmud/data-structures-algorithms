@@ -5,5 +5,10 @@ This module contains advanced sliding window problems with complex conditions,
 multiple pointers, and sophisticated optimization techniques.
 """
 
-# Hard problem implementations will be imported here as they are developed
-__all__ = []
+from .minimum_window_substring import MinimumWindowSubstring
+from .sliding_window_maximum import SlidingWindowMaximum
+
+__all__ = [
+    'MinimumWindowSubstring',
+    'SlidingWindowMaximum'
+]
