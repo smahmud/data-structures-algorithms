@@ -106,6 +106,9 @@ def variable_window_template_with_frequency(arr: List[Any], k: int) -> int:
         
     Returns:
         Length of optimal subarray
+        
+    Time Complexity: O(n) - each element visited at most twice
+    Space Complexity: O(k) - store at most k distinct elements
     """
     # STEP 1: Initialize tracking structures
     left = 0
@@ -165,6 +168,9 @@ def variable_window_template_advanced(
         
     Returns:
         Dictionary with optimal results
+        
+    Time Complexity: O(n) - each element visited at most twice
+    Space Complexity: O(n) - depends on window state tracking
     """
     # STEP 1: Initialize window state
     left = 0
@@ -234,10 +240,20 @@ def example_longest_subarray_sum_equals_k(arr: List[int], k: int) -> int:
     Problem: Given an array of integers and target sum k,
     find the length of the longest contiguous subarray with sum equal to k.
     
+    Args:
+        arr: Input array of integers
+        k: Target sum to find
+        
+    Returns:
+        Length of longest subarray with sum equal to k
+    
     Template Application:
     - Use basic template with sum tracking
     - Expand when sum < k, contract when sum > k
     - Update result when sum == k
+    
+    Time Complexity: O(n) - each element visited at most twice
+    Space Complexity: O(1) - constant extra space
     """
     left = 0
     current_sum = 0
@@ -262,10 +278,20 @@ def example_longest_substring_k_distinct(s: str, k: int) -> int:
     """
     Example: Longest substring with at most k distinct characters.
     
+    Args:
+        s: Input string
+        k: Maximum number of distinct characters allowed
+        
+    Returns:
+        Length of longest substring with at most k distinct characters
+    
     Template Application:
     - Use frequency template
     - Track character frequencies and distinct count
     - Contract when distinct count exceeds k
+    
+    Time Complexity: O(n) - each character visited at most twice
+    Space Complexity: O(k) - store at most k distinct characters
     """
     return variable_window_template_with_frequency(list(s), k)
 
@@ -274,10 +300,20 @@ def example_minimum_window_substring(s: str, t: str) -> str:
     """
     Example: Minimum window substring containing all characters of t.
     
+    Args:
+        s: Source string to search in
+        t: Target string containing required characters
+        
+    Returns:
+        Shortest substring of s containing all characters of t
+    
     Template Application:
     - Use advanced template with custom validation
     - Track required character frequencies
     - Find shortest window containing all required characters
+    
+    Time Complexity: O(n + m) where n=len(s), m=len(t)
+    Space Complexity: O(m) - store character frequencies
     """
     if not s or not t:
         return ""
@@ -306,9 +342,18 @@ def example_longest_substring_without_repeating(s: str) -> int:
     """
     Example: Longest substring without repeating characters.
     
+    Args:
+        s: Input string
+        
+    Returns:
+        Length of longest substring with all unique characters
+    
     Template Application:
     - Use frequency template with k=1 (at most 1 of each character)
-    - Contract when any character frequency exceeds 1
+    - Contract when any character appears more than once
+    
+    Time Complexity: O(n) - each character visited at most twice
+    Space Complexity: O(min(m, n)) where m is charset size
     """
     left = 0
     seen = set()
@@ -325,77 +370,3 @@ def example_longest_substring_without_repeating(s: str) -> int:
         max_length = max(max_length, right - left + 1)
     
     return max_length
-
-
-# PROBLEM-SOLVING CHECKLIST FOR VARIABLE WINDOW PROBLEMS
-
-"""
-STEP-BY-STEP PROBLEM SOLVING GUIDE:
-
-1. IDENTIFY THE PATTERN:
-   - Look for keywords: "longest", "shortest", "minimum", "maximum"
-   - Check if window size changes based on conditions
-   - Look for constraints like "at most k", "exactly k", "without repeating"
-   - Verify that brute force would be O(n²) or worse
-
-2. CHOOSE THE RIGHT TEMPLATE:
-   - For sum-based problems: Use basic template
-   - For frequency/distinct element problems: Use frequency template
-   - For complex conditions: Use advanced template with custom functions
-   - For learning: Start with basic and adapt as needed
-
-3. DEFINE YOUR CONDITIONS:
-   - What makes a window "valid"?
-   - When should you expand the window?
-   - When should you contract the window?
-   - What constitutes an "optimal" result?
-
-4. IMPLEMENT THE LOGIC:
-   - Initialize left and right pointers
-   - Set up tracking variables (sum, frequency map, etc.)
-   - Implement expand logic (add element, update state)
-   - Implement contract logic (remove element, update state)
-   - Update optimal result when conditions are met
-
-5. OPTIMIZE AND REFINE:
-   - Ensure each element is visited at most twice (O(n) complexity)
-   - Minimize space usage for tracking variables
-   - Handle edge cases (empty array, no valid window)
-   - Add early termination if possible
-
-6. COMMON PATTERNS AND VARIATIONS:
-
-   LONGEST WINDOW PROBLEMS:
-   - Initialize optimal_length = 0
-   - Update when window is valid: max(current_length, optimal_length)
-   - Return optimal_length (or -1 if no valid window found)
-
-   SHORTEST WINDOW PROBLEMS:
-   - Initialize optimal_length = float('inf')
-   - Update when window is valid: min(current_length, optimal_length)
-   - Return optimal_length if != infinity, else -1
-
-   EXACT CONDITION PROBLEMS:
-   - Expand until condition is met
-   - Contract to maintain exact condition
-   - Update result when exact condition is satisfied
-
-   AT MOST K PROBLEMS:
-   - Expand while condition <= k
-   - Contract when condition > k
-   - Update result during valid states
-
-7. DEBUGGING TIPS:
-   - Print window boundaries and state at each step
-   - Verify that left never exceeds right
-   - Check that tracking variables are updated correctly
-   - Ensure window contracts properly when condition is violated
-   - Test with edge cases: empty input, no valid window, entire array is optimal
-
-8. COMMON PITFALLS TO AVOID:
-   - Don't forget to update tracking variables during contraction
-   - Don't let left pointer exceed right pointer
-   - Don't recalculate window properties from scratch each time
-   - Don't forget to handle the case where no valid window exists
-   - Don't use nested loops (should be O(n), not O(n²))
-"""

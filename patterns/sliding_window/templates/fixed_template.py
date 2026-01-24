@@ -106,6 +106,9 @@ def fixed_window_template_advanced(
         
     Returns:
         Optimal result based on operation and comparison
+        
+    Time Complexity: O(n*k) - applies operation to each window
+    Space Complexity: O(k) - creates window slices for operation
     """
     # STEP 1: Input validation
     if not arr or k <= 0 or k > len(arr):
@@ -158,9 +161,19 @@ def fixed_window_template_optimized_sum(arr: List[Union[int, float]], k: int) ->
     - Average of k consecutive elements (divide result by k)
     - Any additive operation over fixed windows
     
+    Args:
+        arr: Input array of numbers
+        k: Window size (number of consecutive elements)
+        
+    Returns:
+        Maximum sum found among all windows of size k
+    
     Performance Benefits:
     - Time: O(n) vs O(n*k) brute force
     - Space: O(1) vs O(k) for storing windows
+    
+    Time Complexity: O(n) - single pass through array
+    Space Complexity: O(1) - constant extra space
     """
     # Input validation
     if not arr or k <= 0 or k > len(arr):
@@ -194,10 +207,20 @@ def example_maximum_sum_subarray(arr: List[int], k: int) -> int:
     Problem: Given an array and window size k, find the maximum sum
     of any k consecutive elements.
     
+    Args:
+        arr: Input array of integers
+        k: Window size (number of consecutive elements)
+        
+    Returns:
+        Maximum sum found among all windows of size k
+    
     Template Application:
     - Use optimized sum template for best performance
     - Validate inputs appropriately
     - Handle edge cases
+    
+    Time Complexity: O(n) - single pass through array
+    Space Complexity: O(1) - constant extra space
     """
     return fixed_window_template_optimized_sum(arr, k)
 
@@ -206,21 +229,41 @@ def example_maximum_average_subarray(arr: List[Union[int, float]], k: int) -> fl
     """
     Example: Find maximum average of k consecutive elements.
     
+    Args:
+        arr: Input array of numbers
+        k: Window size (number of consecutive elements)
+        
+    Returns:
+        Maximum average found among all windows of size k
+    
     Template Application:
     - Reuse sum template and divide by k
-    - Demonstrates how to build on existing templates
+    - Efficient O(n) solution using sliding window
+    
+    Time Complexity: O(n) - single pass through array
+    Space Complexity: O(1) - constant extra space
     """
     max_sum = fixed_window_template_optimized_sum(arr, k)
-    return max_sum / k if max_sum is not None else 0.0
+    return max_sum / k if max_sum is not None else None
 
 
 def example_minimum_sum_subarray(arr: List[int], k: int) -> int:
     """
     Example: Find minimum sum of k consecutive elements.
     
+    Args:
+        arr: Input array of integers
+        k: Window size (number of consecutive elements)
+        
+    Returns:
+        Minimum sum found among all windows of size k
+    
     Template Application:
     - Use advanced template with custom comparison
     - Shows how to adapt for minimum instead of maximum
+    
+    Time Complexity: O(n) - single pass through array
+    Space Complexity: O(1) - constant extra space
     """
     return fixed_window_template_advanced(
         arr, 
@@ -234,9 +277,19 @@ def example_maximum_element_in_windows(arr: List[int], k: int) -> int:
     """
     Example: Find the maximum element that appears in any window of size k.
     
+    Args:
+        arr: Input array of integers
+        k: Window size (number of consecutive elements)
+        
+    Returns:
+        Maximum element found among all windows of size k
+    
     Template Application:
     - Use advanced template with max operation
     - Demonstrates non-sum operations
+    
+    Time Complexity: O(n) - single pass through array
+    Space Complexity: O(1) - constant extra space
     """
     return fixed_window_template_advanced(arr, k, max)
 
