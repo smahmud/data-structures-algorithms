@@ -87,95 +87,9 @@ class SlidingWindowProblem(ABC, Generic[T]):
         pass
 
 
-@dataclass
-class WindowState:
-    """
-    Tracks the current state of a variable-size sliding window.
-    
-    This class encapsulates all the information needed to maintain
-    and manipulate a sliding window, including boundaries, current
-    values, and any additional tracking data.
-    
-    Attributes:
-        left: Left boundary of the window (inclusive)
-        right: Right boundary of the window (inclusive)
-        current_sum: Current sum of elements in the window
-        current_length: Current length of the window
-        optimal_result: Best result found so far
-        window_data: Additional data tracking (e.g., character frequencies)
-    """
-    left: int = 0
-    right: int = 0
-    current_sum: int = 0
-    current_length: int = 0
-    optimal_result: Any = None
-    window_data: Dict[Any, int] = field(default_factory=dict)
-    
-    def expand(self, element: T) -> None:
-        """
-        Expand window to include new element.
-        
-        Args:
-            element: The new element to include in the window
-        """
-        self.right += 1
-        self.current_length = self.right - self.left + 1
-        
-        # Update sum if element is numeric
-        if isinstance(element, (int, float)):
-            self.current_sum += element
-            
-        # Update frequency tracking
-        if element in self.window_data:
-            self.window_data[element] += 1
-        else:
-            self.window_data[element] = 1
-    
-    def contract(self, element: T) -> T:
-        """
-        Contract window from left, return removed element.
-        
-        Args:
-            element: The element being removed from the left
-            
-        Returns:
-            The element that was removed from the window
-        """
-        # Update sum if element is numeric
-        if isinstance(element, (int, float)):
-            self.current_sum -= element
-            
-        # Update frequency tracking
-        if element in self.window_data:
-            self.window_data[element] -= 1
-            if self.window_data[element] == 0:
-                del self.window_data[element]
-        
-        self.left += 1
-        self.current_length = self.right - self.left + 1
-        
-        return element
-    
-    def is_valid(self, condition: Callable[['WindowState'], bool]) -> bool:
-        """
-        Check if current window meets the specified condition.
-        
-        Args:
-            condition: Function that takes WindowState and returns boolean
-            
-        Returns:
-            True if window satisfies the condition, False otherwise
-        """
-        return condition(self)
-    
-    def reset(self) -> None:
-        """Reset window state to initial values."""
-        self.left = 0
-        self.right = 0
-        self.current_sum = 0
-        self.current_length = 0
-        self.optimal_result = None
-        self.window_data.clear()
+# WindowState is now implemented in core.variable_window module
+# Import it here for backward compatibility
+from .core.variable_window import WindowState
 
 
 @dataclass

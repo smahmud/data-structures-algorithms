@@ -31,9 +31,14 @@ from .exceptions import (
 # Base classes and interfaces
 from .base import (
     SlidingWindowProblem,
-    WindowState,
     ProblemClassification,
     WindowTemplate,
+)
+
+# Import WindowState from the enhanced implementation
+from .core.variable_window import (
+    WindowState,
+    variable_window_template,
 )
 
 # Core fixed window implementations
@@ -59,4 +64,5 @@ __all__ = [
     "fixed_window_average", 
     "fixed_window_max",
     "fixed_window_min",
+    "variable_window_template",
 ]

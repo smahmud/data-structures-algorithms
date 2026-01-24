@@ -20,7 +20,7 @@ class TestWindowState:
         state = WindowState()
         
         assert state.left == 0
-        assert state.right == 0
+        assert state.right == -1  # Empty window starts at -1
         assert state.current_sum == 0
         assert state.current_length == 0
         assert state.optimal_result is None
@@ -32,15 +32,15 @@ class TestWindowState:
         
         # Expand with first element
         state.expand(5)
-        assert state.right == 1
-        assert state.current_length == 2  # right - left + 1 = 1 - 0 + 1 = 2
+        assert state.right == 0  # First element at index 0
+        assert state.current_length == 1  # right - left + 1 = 0 - 0 + 1 = 1
         assert state.current_sum == 5
         assert state.window_data[5] == 1
         
         # Expand with second element
         state.expand(3)
-        assert state.right == 2
-        assert state.current_length == 3
+        assert state.right == 1  # Second element at index 1
+        assert state.current_length == 2  # right - left + 1 = 1 - 0 + 1 = 2
         assert state.current_sum == 8
         assert state.window_data[3] == 1
     
@@ -49,7 +49,7 @@ class TestWindowState:
         state = WindowState()
         
         state.expand('a')
-        assert state.right == 1
+        assert state.right == 0  # First element at index 0
         assert state.current_sum == 0  # No change for non-numeric
         assert state.window_data['a'] == 1
         
@@ -59,6 +59,10 @@ class TestWindowState:
     def test_window_state_contract_numeric(self):
         """Test contracting window with numeric elements."""
         state = WindowState()
+        # Set up a valid window state first
+        state.left = 0
+        state.right = 1
+        state.current_length = 2
         state.current_sum = 8
         state.window_data = {5: 1, 3: 1}
         
@@ -72,6 +76,10 @@ class TestWindowState:
     def test_window_state_contract_removes_zero_counts(self):
         """Test that contracting removes elements with zero count."""
         state = WindowState()
+        # Set up a valid window state first
+        state.left = 0
+        state.right = 0
+        state.current_length = 1
         state.window_data = {'a': 1}
         
         state.contract('a')
@@ -90,7 +98,7 @@ class TestWindowState:
         state.reset()
         
         assert state.left == 0
-        assert state.right == 0
+        assert state.right == -1  # Reset to empty window state
         assert state.current_sum == 0
         assert state.current_length == 0
         assert state.optimal_result is None
