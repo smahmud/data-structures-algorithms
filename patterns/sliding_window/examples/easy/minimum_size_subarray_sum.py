@@ -246,13 +246,13 @@ class MinimumSizeSubarraySum:
         }
     
     @classmethod
-    def solve(cls, target: int, nums: List[int]) -> int:
+    def solve(cls, nums: List[int], target: int) -> int:
         """
         Main solution method using the optimized sliding window approach.
         
         Args:
-            target: Target sum threshold
             nums: Array of positive integers
+            target: Target sum threshold
             
         Returns:
             Length of shortest subarray with sum >= target, or 0 if none exists
@@ -260,13 +260,13 @@ class MinimumSizeSubarraySum:
         return cls.sliding_window_solution(target, nums)
     
     @classmethod
-    def compare_solutions(cls, target: int, nums: List[int]) -> dict:
+    def compare_solutions(cls, nums: List[int], target: int) -> dict:
         """
         Compare solution approaches for educational purposes.
         
         Args:
-            target: Target sum threshold
             nums: Array of positive integers
+            target: Target sum threshold
             
         Returns:
             Dictionary with results from both approaches and performance comparison

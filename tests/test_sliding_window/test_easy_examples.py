@@ -347,7 +347,7 @@ class TestMinimumSizeSubarraySum:
         nums = [2, 3, 1, 2, 4, 3]
         expected = 2  # [4, 3]
         
-        result = solver.solve(target, nums)
+        result = solver.solve(nums, target)
         assert result == expected
     
     def test_single_element_solution(self):
@@ -357,7 +357,7 @@ class TestMinimumSizeSubarraySum:
         nums = [1, 4, 4]
         expected = 1  # [4]
         
-        result = solver.solve(target, nums)
+        result = solver.solve(nums, target)
         assert result == expected
     
     def test_no_solution(self):
@@ -367,7 +367,7 @@ class TestMinimumSizeSubarraySum:
         nums = [1, 1, 1, 1, 1, 1, 1, 1]
         expected = 0
         
-        result = solver.solve(target, nums)
+        result = solver.solve(nums, target)
         assert result == expected
     
     def test_entire_array_needed(self):
@@ -377,7 +377,7 @@ class TestMinimumSizeSubarraySum:
         nums = [1, 2, 3, 4, 5]
         expected = 5  # Entire array
         
-        result = solver.solve(target, nums)
+        result = solver.solve(nums, target)
         assert result == expected
     
     def test_with_details(self):
@@ -455,7 +455,7 @@ class TestEasyExamplesIntegration:
             (SubarrayAverages(), ([1, 2, 3, 4, 5], 3)),
             (LongestSubarraySumK(), ([1, 2, 3, 4, 5], 9)),
             (LongestSubstringKDistinct(), ("abcdef", 2)),
-            (MinimumSizeSubarraySum(), (7, [2, 3, 1, 2, 4, 3]))
+            (MinimumSizeSubarraySum(), ([2, 3, 1, 2, 4, 3], 7))
         ]
         
         for solver, args in test_cases:
@@ -472,7 +472,7 @@ class TestEasyExamplesIntegration:
         assert SubarrayAverages().solve([], 1) == []
         assert LongestSubarraySumK().solve([], 1) == 0
         assert LongestSubstringKDistinct().solve("", 1) == 0
-        assert MinimumSizeSubarraySum().solve(1, []) == 0
+        assert MinimumSizeSubarraySum().solve([], 1) == 0
         
         # Test invalid k/target values
         assert MaximumAverageSubarray().solve([1, 2, 3], 0) == 0.0
@@ -480,4 +480,4 @@ class TestEasyExamplesIntegration:
         assert SubarrayAverages().solve([1, 2, 3], 0) == []
         assert LongestSubarraySumK().solve([1, 2, 3], 0) == 0
         assert LongestSubstringKDistinct().solve("abc", 0) == 0
-        assert MinimumSizeSubarraySum().solve(0, [1, 2, 3]) == 0
+        assert MinimumSizeSubarraySum().solve([1, 2, 3], 0) == 0
