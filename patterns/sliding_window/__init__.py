@@ -9,12 +9,29 @@ The sliding window pattern is an algorithmic technique that maintains a window
 of elements and slides it across a data structure to solve optimization problems
 efficiently, typically reducing time complexity from O(n²) to O(n).
 
-Exports:
-    Core functionality will be available through submodules:
-    - core.fixed_window: Fixed-size window implementations
-    - core.variable_window: Variable-size window implementations
-    - templates: Reusable template functions
-    - examples: Practice problems organized by difficulty
+Usage:
+    # Import core functionality
+    from patterns.sliding_window import (
+        fixed_window_template,
+        variable_window_template,
+        WindowState,
+        PatternRecognizer
+    )
+    
+    # Import specific problem examples
+    from patterns.sliding_window.examples.easy import MaximumAverageSubarray
+    from patterns.sliding_window.examples.medium import LongestSubstringWithoutRepeating
+    
+    # Import templates for custom problems
+    from patterns.sliding_window.templates import (
+        fixed_window_template_basic,
+        variable_window_template_basic
+    )
+
+Submodules:
+    - core: Core sliding window implementations (fixed and variable)
+    - templates: Reusable template functions for custom problems
+    - examples: Practice problems organized by difficulty (easy/medium/hard)
     - utils: Pattern recognition and helper utilities
 """
 
@@ -35,13 +52,7 @@ from .base import (
     WindowTemplate,
 )
 
-# Import WindowState from the enhanced implementation
-from .core.variable_window import (
-    WindowState,
-    variable_window_template,
-)
-
-# Core fixed window implementations
+# Core implementations - Fixed window
 from .core.fixed_window import (
     fixed_window_template,
     fixed_window_sum,
@@ -50,19 +61,67 @@ from .core.fixed_window import (
     fixed_window_min,
 )
 
-# Public API will be populated as modules are implemented
+# Core implementations - Variable window
+from .core.variable_window import (
+    WindowState,
+    variable_window_template,
+)
+
+# Pattern recognition utilities
+from .utils.pattern_recognition import (
+    PatternRecognizer,
+    WindowType,
+    ProblemCategory,
+    Difficulty,
+    ProblemClassification as PatternClassification,
+)
+
+# Template functions for educational purposes
+from .templates.fixed_template import (
+    fixed_window_template_basic,
+    example_maximum_sum_subarray,
+    example_maximum_average_subarray,
+)
+
+from .templates.variable_template import (
+    variable_window_template_basic,
+    example_longest_subarray_sum_equals_k,
+    example_longest_substring_k_distinct,
+)
+
+# Public API - Clean interface for users
 __all__ = [
+    # Core exceptions
     "SlidingWindowError",
     "InvalidWindowSizeError", 
     "InvalidInputError",
+    
+    # Base classes
     "SlidingWindowProblem",
-    "WindowState",
     "ProblemClassification",
     "WindowTemplate",
+    
+    # Core functionality
     "fixed_window_template",
     "fixed_window_sum",
     "fixed_window_average", 
     "fixed_window_max",
     "fixed_window_min",
     "variable_window_template",
+    "WindowState",
+    
+    # Pattern recognition
+    "PatternRecognizer",
+    "WindowType",
+    "ProblemCategory", 
+    "Difficulty",
+    "PatternClassification",
+    
+    # Educational templates
+    "fixed_window_template_basic",
+    "variable_window_template_basic",
+    "example_maximum_sum_subarray",
+    "example_maximum_average_subarray",
+    "example_longest_subarray_sum_equals_k",
+    "example_longest_substring_k_distinct",
 ]

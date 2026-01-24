@@ -92,41 +92,9 @@ class SlidingWindowProblem(ABC, Generic[T]):
 from .core.variable_window import WindowState
 
 
-@dataclass
-class ProblemClassification:
-    """
-    Classifies sliding window problems for educational purposes.
-    
-    This class provides metadata about sliding window problems to help
-    with organization, learning progression, and pattern recognition.
-    
-    Attributes:
-        window_type: Type of window ("fixed" or "variable")
-        difficulty: Problem difficulty ("easy", "medium", "hard")
-        problem_category: Category of problem (e.g., "maximum_sum", "minimum_length")
-        keywords: List of keywords that indicate this problem type
-        time_complexity: Expected time complexity of optimal solution
-        space_complexity: Expected space complexity of optimal solution
-        related_patterns: List of related algorithmic patterns
-    """
-    window_type: str  # "fixed" or "variable"
-    difficulty: str   # "easy", "medium", "hard"
-    problem_category: str  # "maximum_sum", "minimum_length", etc.
-    keywords: List[str]
-    time_complexity: str
-    space_complexity: str
-    related_patterns: List[str] = field(default_factory=list)
-    
-    def __post_init__(self):
-        """Validate classification data after initialization."""
-        valid_window_types = {"fixed", "variable"}
-        valid_difficulties = {"easy", "medium", "hard"}
-        
-        if self.window_type not in valid_window_types:
-            raise ValueError(f"window_type must be one of {valid_window_types}")
-            
-        if self.difficulty not in valid_difficulties:
-            raise ValueError(f"difficulty must be one of {valid_difficulties}")
+# Import the comprehensive ProblemClassification from pattern_recognition
+# This avoids duplication and uses the more complete implementation
+from .utils.pattern_recognition import ProblemClassification
 
 
 class WindowTemplate(ABC):

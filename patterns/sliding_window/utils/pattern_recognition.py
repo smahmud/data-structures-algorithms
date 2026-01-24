@@ -96,7 +96,9 @@ class PatternRecognizer:
         'k consecutive', 'k elements', 'fixed size', 'size k', 'exactly k',
         'k adjacent', 'k contiguous', 'window of size', 'k-length',
         'every k elements', 'groups of k', 'k items', 'consecutive elements',
-        'consecutive', 'any k', 'any 4', 'any 3', 'any 5', 'any 6', 'any 7', 'any 8', 'any 9'
+        'consecutive', 'any k', 'any 4', 'any 3', 'any 5', 'any 6', 'any 7', 'any 8', 'any 9',
+        'size 1', 'size 2', 'size 3', 'size 4', 'size 5', 'size 6', 'size 7', 'size 8', 'size 9',
+        'of size', 'length k', 'length 1', 'length 2', 'length 3', 'length 4', 'length 5'
     }
     
     VARIABLE_WINDOW_KEYWORDS = {
@@ -238,6 +240,10 @@ class PatternRecognizer:
             fixed_score += 2
         if re.search(r'size\s+k', text):
             fixed_score += 2
+        if re.search(r'size\s+\d+', text):  # Match "size 3", "size 4", etc.
+            fixed_score += 3
+        if re.search(r'of\s+size\s+\d+', text):  # Match "of size 3", etc.
+            fixed_score += 3
         if re.search(r'exactly\s+\d+', text):
             fixed_score += 1
         if re.search(r'any\s+\d+\s+(consecutive|elements)', text):
