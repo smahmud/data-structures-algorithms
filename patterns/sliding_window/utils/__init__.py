@@ -6,5 +6,24 @@ classification, and other utilities that support the sliding window
 pattern implementations.
 """
 
-# Utility implementations will be imported here as they are developed
-__all__ = []
+from .pattern_recognition import (
+    PatternRecognizer,
+    ProblemClassification,
+    WindowType,
+    ProblemCategory,
+    Difficulty,
+    analyze_problem,
+    is_sliding_window,
+    get_template_recommendation
+)
+
+__all__ = [
+    'PatternRecognizer',
+    'ProblemClassification', 
+    'WindowType',
+    'ProblemCategory',
+    'Difficulty',
+    'analyze_problem',
+    'is_sliding_window',
+    'get_template_recommendation'
+]
